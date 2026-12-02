@@ -1,0 +1,46 @@
+{
+  "source": "shanxservicesllc-png/shanx-proof-before-done",
+  "commit": "73dd33fa3a43ab1dafa6a78f1ede5b7599de9dff",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "1369be958888ae3d02a681fb60a3c8ec5a01a268"
+    },
+    {
+      "path": "assets/style.css",
+      "sha": "4491bf4bcc37ab16415f56e0edf359daab490179"
+    },
+    {
+      "path": "fixtures/correct-deliverable.txt",
+      "sha": "a5634d2ab4af61a371e9b91c57ca091bd3f87c2b"
+    },
+    {
+      "path": "fixtures/unsafe-shaped-text.txt",
+      "sha": "78de87955b034154dbc9f519c9f3d97effc2196a"
+    },
+    {
+      "path": "fixtures/unsupported.html",
+      "sha": "45cba0fe4a9559d89a5959baa8f725b1d741516a"
+    },
+    {
+      "path": "fixtures/wrong-deliverable.txt",
+      "sha": "86b33d7820659716f04014a07ad85eaab97de37b"
+    },
+    {
+      "path": "index.html",
+      "sha": "511cfd8b4bb51a296a8d887cd8aee5e90d2df660"
+    },
+    {
+      "path": "src/app.js",
+      "sha": "150765b0abc9443844d2cc32633401b88c468452"
+    },
+    {
+      "path": "src/checker.js",
+      "sha": "4a58439ab5e4d3c4ad977e8b77b8ed44a9c31e2b"
+    }
+  ],
+  "excluded": [
+    "fixtures/invalid-utf8.bin (binary test fixture only)"
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}
