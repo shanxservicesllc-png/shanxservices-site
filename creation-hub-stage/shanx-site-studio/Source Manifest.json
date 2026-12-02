@@ -1,0 +1,47 @@
+{
+  "source": "shanxservicesllc-png/shanx-site-studio",
+  "commit": "b2518ae8f3685e7e3bcdcf29fc763a87a8a297b7",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "cbd137fd162c9d51fc79d76ac501345413c91efd"
+    },
+    {
+      "path": "app/contacts.js",
+      "sha": "9fddf74c865ac8d08e0ddc36b1460054b8a8bc61"
+    },
+    {
+      "path": "app/draft.js",
+      "sha": "2e277e2b3ecb549fa11c2557a282e919a52a302a"
+    },
+    {
+      "path": "app/export.js",
+      "sha": "296a1fcde6bb46ee4b708784d3efc4d2ed8030c6"
+    },
+    {
+      "path": "app/index.html",
+      "sha": "9473059f6e5ad8b6a3ba6a0dfdaf1de7d825f137"
+    },
+    {
+      "path": "app/main.js",
+      "sha": "aaf95dbaa6dd1003695b65c213a232fd39365d32"
+    },
+    {
+      "path": "app/preview.js",
+      "sha": "0e98f1fd9fac738472635892dbd47e80ffd60393"
+    },
+    {
+      "path": "app/storage.js",
+      "sha": "316f2e36785d0b80ee3ca4ad968d837a189a2c44"
+    },
+    {
+      "path": "app/styles.css",
+      "sha": "43654d001e4c1a749aae71eb57a2003821d1e02f"
+    },
+    {
+      "path": "app/themes.js",
+      "sha": "2b1e14d4d8731de28d6b7a8f1cc907d8f33d3929"
+    }
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}
