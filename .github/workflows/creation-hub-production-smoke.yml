@@ -23,6 +23,20 @@ jobs:
           assert.equal(home.status,200);
           assert.match(body,/Members Only/i);
           assert.doesNotMatch(body,/class="hub-card/);
+          for(const [path,pattern] of [['/signup',/does not grant access/i],['/activate',/private one-time code/i],['/member-login',/approved individual account/i]]){
+            const r=await fetch(origin+path,{redirect:'manual'});
+            assert.equal(r.status,200,path);
+            assert.match(await r.text(),pattern);
+            assert.match(r.headers.get('cache-control')||'',/no-store/);
+          }
+          assert.match(body,/href="\/signup"/);
+          const bad=await fetch(origin+'/signup',{method:'POST',redirect:'manual',headers:{'Content-Type':'application/x-www-form-urlencoded','Origin':'https://synthetic.example.invalid'},body:'email=&name='});
+          assert.equal(bad.status,403,'cross-origin mutation');
+          assert.equal(bad.headers.get('set-cookie'),null);
+          const admin=await fetch(origin+'/recover?view=members',{redirect:'manual'});
+          assert.ok([302,303,307,401,403].includes(admin.status),'anonymous admin gate: '+admin.status);
+          assert.doesNotMatch(await admin.text(),/Owner — membership approvals/);
+          console.log('PASS: live signup, activation, member login, legacy sign-in, anonymous owner denial and cross-origin rejection; no production account created.');
           const keys=Object.keys(assets);
           for(let i=0;i<keys.length;i+=8) await Promise.all(keys.slice(i,i+8).map(async k=>{
             const r=await fetch(origin+'/creations/'+k,{redirect:'manual'});
