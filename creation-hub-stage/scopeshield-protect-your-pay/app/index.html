@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ScopeShield: Protect Your Pay</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./styles.css"><script type="module" src="./main.js"></script>
+</head>
+<body>
+<div id="workspace">
+<header class="topbar"><span class="brand"><span class="brand-mark" aria-hidden="true">S</span>SHANX SERVICES</span><span class="local-badge">LOCAL WORKSPACE · NO UPLOADS</span></header>
+<main>
+<section class="intro"><p class="eyebrow">CLARITY BEFORE COMMITMENT</p><h1>ScopeShield<span>: Protect Your Pay</span></h1><p class="subtitle">Compare agreed work with new client requests before accepting additional work.</p></section>
+<div id="save-status" class="session-note" role="status">Your current project saves only in this browser; there is no account or device sync.</div><p class="save-controls"><button id="clear-project" class="secondary" type="button">Clear Project</button><span>Clearing browser data or using private mode may erase your saved work. Save a reviewed draft if you need a backup.</span></p>
+<section class="input-section" aria-label="Agreement and request entry">
+<div class="section-bar"><div><h2>Start with what was agreed.</h2><p>One clear deliverable or request per line.</p></div><button id="load-example" class="secondary" type="button">Load Example</button></div>
+<p id="example-note" class="example-note" hidden>Fictional example loaded. The $1,000 is an example baseline price, not a proposed additional charge.</p>
+<div class="input-grid">
+<div class="input-card"><label for="agreement"><span class="step">01</span> Original Agreement</label><p id="agreement-help">What did you originally agree to deliver?</p><textarea id="agreement" rows="7" aria-describedby="agreement-help" placeholder="Enter the agreed deliverables, one per line"></textarea></div>
+<div class="input-card"><label for="requests"><span class="step">02</span> New Client Request</label><p id="requests-help">What is the client asking for now?</p><textarea id="requests" rows="7" aria-describedby="requests-help" placeholder="Enter the new requests, one per line"></textarea></div>
+</div>
+<div class="compare-actions"><button id="compare" type="button" class="primary">Compare Requests <span aria-hidden="true">→</span></button><p>Text-based suggestions. Your judgment comes first.</p></div>
+<p id="validation" class="error" role="alert" hidden></p>
+</section>
+<section class="results-section" aria-labelledby="results-title">
+<div class="section-bar"><div><p class="eyebrow">COMPARE · CORRECT · REVIEW</p><h2 id="results-title" tabindex="-1">Results and Review</h2></div><span id="review-count" class="count">No comparison yet</span></div>
+<p id="comparison-state" class="state-note" role="status">Your results will appear here after you compare both inputs.</p>
+<div id="results"><div class="empty-state">Start with your agreement and a new request, or load the fictional example.</div></div>
+<p class="review-note">“Reviewed” records your assessment only. It never means the client approved anything.</p>
+</section>
+<section class="terms-section" aria-labelledby="terms-title">
+<div><p class="eyebrow">YOUR PROPOSAL</p><h2 id="terms-title">Set the terms. Keep them yours.</h2><p class="muted">Optional. Enter your own amounts, currency and delivery changes. We do not calculate them.</p></div>
+<div class="input-grid"><div><label for="charges">Proposed additional charges</label><textarea id="charges" rows="2" placeholder="Leave blank if not specified"></textarea></div><div><label for="delivery">Proposed delivery changes</label><textarea id="delivery" rows="2" placeholder="Leave blank if not specified"></textarea></div></div>
+<div class="terms-confirm"><button id="confirm-terms" type="button" class="secondary" disabled>Confirm current proposed terms</button><p id="terms-status" role="status">No proposed terms entered. Blank terms remain unspecified.</p></div>
+</section>
+<section class="export-section" aria-label="Draft export">
+<div><span class="draft-tag">DRAFT | NOT CLIENT APPROVED</span><h2>A clear starting point for discussion.</h2><p id="export-status" role="status">Enter original agreement and new request line items.</p></div>
+<div class="export-actions"><button id="download" class="primary" type="button" disabled>Download Markdown <span aria-hidden="true">↓</span></button><button id="print" class="secondary" type="button" disabled>Print / Save as PDF</button></div>
+</section>
+<p id="action-status" class="action-status" role="status"></p>
+</main>
+<footer><span>ScopeShield · ShanX Services LLC</span><span>Not legal advice. No automatic fees. No assumed approval.</span></footer>
+</div>
+<div id="print-document" aria-label="Printable draft change order"><p>Change order unavailable — compare requests, review findings and confirm proposed terms before printing. No client approval is established.</p></div>
+</body></html>

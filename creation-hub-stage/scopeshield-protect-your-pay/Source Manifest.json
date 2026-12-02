@@ -1,0 +1,51 @@
+{
+  "source": "shanxservicesllc-png/scopeshield-protect-your-pay",
+  "commit": "3c106c676f18557e7eb56b7d2aa8fea29a710a10",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "cbd137fd162c9d51fc79d76ac501345413c91efd"
+    },
+    {
+      "path": "app/compare.js",
+      "sha": "0258e5461fce8383e63fab2ace9eacc56217285b"
+    },
+    {
+      "path": "app/document.js",
+      "sha": "4952ff8b5e6f9db0c8a351b725eb52710e357acd"
+    },
+    {
+      "path": "app/example.js",
+      "sha": "63189e96194a89e5904b3ca911fcc661c11d91f3"
+    },
+    {
+      "path": "app/index.html",
+      "sha": "c492c8e3ca054db3da5a1906ecda4aa44d25eb49"
+    },
+    {
+      "path": "app/main.js",
+      "sha": "ef2fba1299e64817e7731ef71b707e112b05f178"
+    },
+    {
+      "path": "app/markdown.js",
+      "sha": "a3c89c20f316bd705aac68cf0bcf4e4d5a2b1df9"
+    },
+    {
+      "path": "app/model.js",
+      "sha": "f89c56bd36d004eed4986ca3f5132376180939c7"
+    },
+    {
+      "path": "app/print.js",
+      "sha": "f26f13c141fcbfa92c20b50f6adde59213b4884d"
+    },
+    {
+      "path": "app/storage.js",
+      "sha": "decbd238d03ed64967f0551c485a9543eca68ab4"
+    },
+    {
+      "path": "app/styles.css",
+      "sha": "494543e23b83865e65042bba9a97999597476939"
+    }
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}
