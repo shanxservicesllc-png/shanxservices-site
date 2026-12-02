@@ -1,0 +1,1 @@
+export function downloadText(content,filename,mimeType){const blob=new Blob([content],{type:mimeType}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=filename;link.style.display="none";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}

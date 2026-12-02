@@ -1,0 +1,63 @@
+{
+  "source": "shanxservicesllc-png/captionclinic",
+  "commit": "42156ac8e11b2a5928d7af4ef80c4eb5d7a80f58",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "cbd137fd162c9d51fc79d76ac501345413c91efd"
+    },
+    {
+      "path": "index.html",
+      "sha": "c1d100d1dc922e39962bf2b24ffd3b926e5e7e34"
+    },
+    {
+      "path": "samples/fictional-example.srt",
+      "sha": "2567dad95ba3d966501f3331db125a0a76b0a619"
+    },
+    {
+      "path": "samples/fictional-example.vtt",
+      "sha": "c0984d8ffb54895791a6ee773166e1d9656c3caa"
+    },
+    {
+      "path": "src/app.js",
+      "sha": "072b4d07608f7565bddc6d00371a94f5e7e67c45"
+    },
+    {
+      "path": "src/download.js",
+      "sha": "ba8a31f0708ff0c92e62d5ef1b887fd7f33cb463"
+    },
+    {
+      "path": "src/edit.js",
+      "sha": "e80a8e4f642a60089c747adac486fed0da6b792c"
+    },
+    {
+      "path": "src/format.js",
+      "sha": "5226e4313b405b716fcfc095d5d28b68265704fa"
+    },
+    {
+      "path": "src/issue-report.js",
+      "sha": "0b46b5b85f2da4b7afc98cd58d6a53ce728cf626"
+    },
+    {
+      "path": "src/parse-srt.js",
+      "sha": "690eb1b2aaa67076ab08e40f47293fdfa4e38839"
+    },
+    {
+      "path": "src/parse-vtt.js",
+      "sha": "ba035a905529303aac5b2a02c80dcf3b9abf4265"
+    },
+    {
+      "path": "src/serialize.js",
+      "sha": "8429abc435bd539f67c293663e88e34a33bd36c9"
+    },
+    {
+      "path": "src/validate.js",
+      "sha": "12c9d586379540e75d74d9ffebeba4feb99cbef1"
+    },
+    {
+      "path": "styles.css",
+      "sha": "603cc2c384d1622ab936f6aa5ac00aa4fe31a422"
+    }
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:00,500
+Welcome back, creators!
+
+2
+00:00:00,400 --> 00:00:02,400
+This fictional cue overlaps the greeting.
+
+3
+00:00:04,000 --> 00:00:04,000
+A zero-duration cue needs your review.
+
+4
+00:00:bad --> 00:00:07,000
+This malformed entry must remain visible.
+
+5
+00:00:08,000 --> 00:00:10,000
+A final fictional line for the sample.
