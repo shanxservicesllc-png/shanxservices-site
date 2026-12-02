@@ -1,0 +1,39 @@
+{
+  "source": "shanxservicesllc-png/shanx-arcade-balance-lab",
+  "commit": "f41facd46b9e2beaaa09a5a2fe75ab82b37c8d47",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "1369be958888ae3d02a681fb60a3c8ec5a01a268"
+    },
+    {
+      "path": "examples/standard_playable.html",
+      "sha": "69d4a15205aa0a049a515252ce7537ad0aa368de"
+    },
+    {
+      "path": "examples/standard_report.json",
+      "sha": "abecf8e6e1bb23c527b7746ccf1134bf8a14dc04"
+    },
+    {
+      "path": "index.html",
+      "sha": "aa226f23f8724d78251b47d6b449339b3af53667"
+    },
+    {
+      "path": "src/app.js",
+      "sha": "d943fb4c5b2a92dd405afbf91d69f1f0808fb034"
+    },
+    {
+      "path": "src/engine.js",
+      "sha": "426dcfd40893c2d68a4aabfc81d43e07be548f45"
+    },
+    {
+      "path": "src/export.js",
+      "sha": "9615d31aeed3354ae4c3576584f67b722df837f0"
+    },
+    {
+      "path": "src/style.css",
+      "sha": "9918eea24836fa3b26022df466b989f6d35a4d14"
+    }
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}
