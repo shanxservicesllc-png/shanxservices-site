@@ -12,7 +12,7 @@ await new Promise(resolve=>server.listen(8391,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:8391';const browser=await chromium.launch({headless:true});
 const reports=[];
 try{
-for(const [key] of Object.entries(CREATION_ASSETS)){const r=await fetch(origin+'/creations/'+key);assert.equal(r.status,403,key+' anonymous');const a=await fetch(origin+'/creations/'+key,{headers:{cookie:'qa_session=synthetic'}});assert.equal(a.status,200,key+' member');assert.equal(await a.text(),CREATION_ASSETS[key],key+' bytes');}
+for(const [key] of Object.entries(CREATION_ASSETS)){const r=await fetch(origin+'/creations/'+key);assert.equal(r.status,403,key+' anonymous');const a=await fetch(origin+'/creations/'+key,{headers:{cookie:'qa_session=synthetic'}});assert.equal(a.status,200,key+' member');assert.ok(Buffer.from(await a.arrayBuffer()).equals(Buffer.from(CREATION_ASSETS[key],'utf8')),key+' bytes (including BOM)');}
 for(const key of Object.keys(CREATION_ASSETS).filter(k=>/^[^/]+\/index\.html$/.test(k))){
  const app=key.split('/')[0];const ctx=await browser.newContext({viewport:{width:390,height:844}});
  await ctx.addCookies([{name:'qa_session',value:'synthetic',url:origin}]);
