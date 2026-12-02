@@ -1,0 +1,39 @@
+{
+  "source": "shanxservicesllc-png/shanx-accesslens",
+  "commit": "218986dbea0176289851d1a581828aa47c2fb1ff",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "1369be958888ae3d02a681fb60a3c8ec5a01a268"
+    },
+    {
+      "path": "index.html",
+      "sha": "7cff95566ae9d7d967794befc38879e94f28b610"
+    },
+    {
+      "path": "analyzer.js",
+      "sha": "79f6a0b160d22c5c350978d5f1f033b49ffd3dd6"
+    },
+    {
+      "path": "app.js",
+      "sha": "7ae8f59e46517b39a2096d8e61ee161ee0f1ce20"
+    },
+    {
+      "path": "assets/style.css",
+      "sha": "7691d641d326cb04a741f583a8e2551d634e2948"
+    },
+    {
+      "path": "assets/test-style.css",
+      "sha": "456d074c87a676851dd4dca5ab0a54f61c5053ba"
+    },
+    {
+      "path": "fixtures/corrected.html",
+      "sha": "6d941cdfae4c12a37c561b803df894409b0bcccb"
+    },
+    {
+      "path": "fixtures/flawed.html",
+      "sha": "dcc860a2e5b2408ea0961142fad7858de687f713"
+    }
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}
