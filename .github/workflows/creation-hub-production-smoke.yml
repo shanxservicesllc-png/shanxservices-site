@@ -1,0 +1,39 @@
+name: Creation Hub production smoke
+on:
+  push:
+    branches: [creation-hub-migration-20261201]
+    paths: ['.github/workflows/creation-hub-production-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  https-denial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently verify production HTTPS member gate
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const origin='https://shanx-members-auth.henry-shannon.workers.dev';
+          const assets=JSON.parse(fs.readFileSync('creation-hub-stage/Candidate Assets.json','utf8'));
+          const home=await fetch(origin+'/',{redirect:'manual'});
+          const body=await home.text();
+          assert.equal(home.status,200);
+          assert.match(body,/Members Only/i);
+          assert.doesNotMatch(body,/class="hub-card/);
+          const keys=Object.keys(assets);
+          for(let i=0;i<keys.length;i+=8) await Promise.all(keys.slice(i,i+8).map(async k=>{
+            const r=await fetch(origin+'/creations/'+k,{redirect:'manual'});
+            assert.equal(r.status,403,k);
+            assert.match(r.headers.get('cache-control')||'',/no-store/);
+            assert.match(await r.text(),/Members sign-in required/);
+          }));
+          const apps=keys.filter(k=>/^[^/]+\/index\.html$/.test(k));
+          for(const k of apps){
+            const r=await fetch(origin+'/creations/'+k.replace(/index\.html$/,''),{redirect:'manual'});
+            assert.equal(r.status,403,k);
+          }
+          console.log('PASS: production HTTPS login page, '+keys.length+' protected asset denies and '+apps.length+' direct launch denies; no credentials supplied.');
+          NODE
