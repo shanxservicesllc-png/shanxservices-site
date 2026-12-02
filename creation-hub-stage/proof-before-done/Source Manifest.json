@@ -1,0 +1,43 @@
+{
+  "source": "shanxservicesllc-png/proof-before-done",
+  "commit": "5933cba7c8c6f219f103ed7d9df02face0b8727e",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "cbd137fd162c9d51fc79d76ac501345413c91efd"
+    },
+    {
+      "path": "fixtures/deliverable.txt",
+      "sha": "8a227628502d37355db9a427d726d76580e4eafd"
+    },
+    {
+      "path": "index.html",
+      "sha": "07207c15028080f5e62ee332f239d304c7a9d297"
+    },
+    {
+      "path": "src/app.js",
+      "sha": "f5576d529c69dab79cdae755e91fe720564c7d03"
+    },
+    {
+      "path": "src/checks.js",
+      "sha": "315271f41d71473469e2adc88d58e16df9681649"
+    },
+    {
+      "path": "src/receipts.js",
+      "sha": "5c1898c6e7e20180a368739ef9c982e770c128f9"
+    },
+    {
+      "path": "src/review.js",
+      "sha": "1b916cf05e681d01cf88e01c00bd644a73e46e9f"
+    },
+    {
+      "path": "src/state.js",
+      "sha": "431dee54cf26df359c4b5221e8471b6ce229472b"
+    },
+    {
+      "path": "styles.css",
+      "sha": "b099d92e7192b55a2d9992bf5967bffb5cfa445d"
+    }
+  ],
+  "status": "staged, not deployed; member-gated runtime acceptance pending"
+}
