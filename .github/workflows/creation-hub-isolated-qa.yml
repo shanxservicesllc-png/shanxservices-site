@@ -1,0 +1,28 @@
+name: Creation Hub isolated browser acceptance
+on:
+  push:
+    branches: [creation-hub-migration-20261201]
+    paths:
+      - 'creation-hub-stage/Candidate Assets.json'
+      - 'creation-hub-stage/candidate-browser-qa.mjs'
+      - '.github/workflows/creation-hub-isolated-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install bounded browser test dependencies
+        working-directory: creation-hub-stage
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test candidate asset bytes, denial and real browser startup
+        working-directory: creation-hub-stage
+        run: node candidate-browser-qa.mjs
