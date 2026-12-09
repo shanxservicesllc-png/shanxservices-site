@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#02070A">
+  <title>ORBAT: The Infinity Trials</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/ui/ui.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="frame">
+    <div id="stage" aria-label="Game area. Press anywhere, or Space, to play.">
+      <canvas id="gl"></canvas>
+
+      <!-- HUD: top band only; lower 40% stays clear -->
+      <div id="hud" class="hidden" aria-hidden="true">
+        <div class="hud-band">
+          <div id="pips" class="pips"></div>
+          <div class="hud-center">
+            <div id="score" class="score">0</div>
+            <div id="progress" class="progress"><i></i></div>
+          </div>
+          <div class="hud-right">
+            <div id="combo" class="combo"></div>
+            <div id="lives" class="lives"></div>
+          </div>
+        </div>
+        <div id="toast" class="toast"></div>
+        <div id="judge" class="judge"></div>
+        <div id="hint" class="hint"></div>
+      </div>
+      <button id="pauseBtn" class="icon-btn hidden" aria-label="Pause">&#10074;&#10074;</button>
+
+      <!-- Title -->
+      <section id="title" class="screen hidden">
+        <div class="logo">
+          <div class="logo-main">ORBAT</div>
+          <div class="logo-sub">THE INFINITY TRIALS</div>
+        </div>
+        <div class="title-gap"></div>
+        <div class="tap-cue">Press anywhere to begin</div>
+        <div class="one-button">One button. Tap, hold, release.</div>
+        <div id="dims" class="dims" aria-label="Dimensions"></div>
+        <div class="settings" id="settings">
+          <button class="chip" data-set="sound" aria-pressed="true">Sound</button>
+          <button class="chip" data-set="reduceMotion" aria-pressed="false">Reduce motion</button>
+          <button class="chip" data-set="reduceFlashes" aria-pressed="false">Reduce flashes</button>
+          <button class="chip" data-set="assist" aria-pressed="false" title="Wider beat windows; ghosts tolerate a brighter lantern">Timing assist</button>
+          <button class="chip" data-set="quality">Quality: auto</button>
+        </div>
+        <div class="foot">Original Infinity Orb concept &copy; ShanX Services LLC / Owner X. <button class="link" id="creditsBtn">Credits</button></div>
+      </section>
+
+      <!-- Stage intro card -->
+      <section id="intro" class="screen hidden" aria-live="polite">
+        <div class="dim-num" id="introNum">DIMENSION 1</div>
+        <div class="dim-name" id="introName">Awakening</div>
+        <div class="dim-verb" id="introVerb"></div>
+      </section>
+
+      <!-- Portal -->
+      <div id="portal" class="portal hidden"></div>
+
+      <!-- Results -->
+      <section id="results" class="screen hidden">
+        <div class="res-title" id="resTitle">Trial complete</div>
+        <div class="res-score" id="resScore">0</div>
+        <div class="res-best" id="resBest"></div>
+        <div class="res-rows" id="resRows"></div>
+        <div class="res-buttons">
+          <button class="btn primary" id="retryBtn">Retry</button>
+          <button class="btn" id="titleBtn">Title</button>
+        </div>
+        <div class="res-hint">Or press anywhere to retry.</div>
+        <div class="sealed" id="sealed"></div>
+      </section>
+
+      <!-- Pause / context loss -->
+      <section id="pause" class="screen dim hidden">
+        <div class="res-title" id="pauseTitle">Paused</div>
+        <button class="btn primary" id="resumeBtn">Resume</button>
+        <button class="btn" id="quitBtn">Title</button>
+      </section>
+
+      <section id="credits" class="screen dim hidden">
+        <div class="res-title">Credits</div>
+        <div class="credits-body" id="creditsBody"></div>
+        <button class="btn" id="creditsClose">Close</button>
+      </section>
+
+      <div id="fatal" class="screen hidden">
+        <div class="res-title">WebGL is required</div>
+        <p>This browser could not start WebGL. Try a current Chrome, Edge, Firefox or Safari.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
