@@ -112,12 +112,7 @@ button{touch-action:none;cursor:pointer;font-family:inherit;font-weight:1000;use
 @media (orientation:portrait){
  #stage{margin-inline:auto}
 }
-</style><style id="sxs-arcade-portrait-input">
-/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
-#game,#actions button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-
-</style>
-</head><body>
+</style></head><body>
 <div id="stage">
 <canvas id="game" aria-label="PALMAGEDDON slap-fighting arena"></canvas>
 <div id="tone"></div><div id="flash"></div><div id="impactText" class="hit-number" aria-hidden="true"></div>
@@ -128,8 +123,4 @@ button{touch-action:none;cursor:pointer;font-family:inherit;font-weight:1000;use
 <div id="actions"><button id="guard" aria-label="Block">🛡️<br>BLOCK</button><button id="slap" aria-label="Tap to slap">👋<br>SLAP!</button><button id="dodge" aria-label="Dodge">↪<br>DODGE</button></div>
 <button id="sound" aria-label="Music and effects on. Tap for effects only." title="MUSIC + EFFECTS">🔊</button><div id="smoke"></div>
 <div id="panel"><h1>PALMAGEDDON</h1><h2>SLAP CHAMPIONSHIP</h2><p>Four rivals. One crown.</p><button id="begin" disabled>LOADING…</button></div>
-</div><script type="module" src="./game.js?v=clean-ui-v9"></script><script>
-/* Native long-press menu must not steal the game's pointer hold/release. */
-document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#game,#actions button'))event.preventDefault();},{capture:true});
-</script>
-</body></html>
+</div><script type="module" src="./game.js?v=clean-ui-v9"></script></body></html>
