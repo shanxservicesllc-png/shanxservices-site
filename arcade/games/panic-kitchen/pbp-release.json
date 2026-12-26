@@ -1,13 +1,13 @@
 {
   "approval": "owner-approved",
-  "approved_at_utc": "2026-10-31T00:05:00.732511+00:00",
+  "approved_at_utc": "2026-12-26T06:11:09Z",
   "browser_qa_passed": true,
-  "content_sha256": "12fcd1a50f1cd0213015a8d32c0c821118a164b6560b7421f5f678c6b8579cc5",
+  "content_sha256": "c072e89a0b4bd9ad0a6ed8eb27d4510651b2e8116a6daca1950ad47bcf006add",
   "files": [
     {
-      "bytes": 10950,
+      "bytes": 11574,
       "path": "index.html",
-      "sha256": "2e6bbcf4b3d7d130b893a48517938e0cf2f9246c9d2bf95d01c4241d06b9acca"
+      "sha256": "b801cbcc5a5d396f38bd4626dbc122cdf8f9c0f02730511ed5579ea20be00ab3"
     },
     {
       "bytes": 16725,
@@ -61,6 +61,6 @@
     }
   ],
   "game": "panic-kitchen",
-  "release_id": "panic-kitchen-12fcd1a50f1cd021",
+  "release_id": "panic-kitchen-c072e89a0b4bd9ad",
   "schema": "x13-pbp-1"
 }
