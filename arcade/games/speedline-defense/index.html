@@ -124,7 +124,12 @@ h1 em{font-style:normal;color:#ffbf5c}
  #fire{width:67px;height:67px;font-size:12px}
  .power,.unit{min-height:36px}
 }
-</style></head>
+</style><style id="sxs-arcade-portrait-input">
+/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
+#app,#combat button,#joybase,#powers button,#build button,#viewtools button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+</style>
+</head>
 <body>
 <a id="sxs-game-feedback-email" href="mailto:shanx@shanxservices.com?subject=Speedline%20Defense%3A%20Overdrive%20Game%20Feedback&amp;body=Game%3A%20Speedline%20Defense%3A%20Overdrive%0A%0AWhat%20was%20fun%3A%0A%0AWhat%20should%20improve%3A%0A%0ADevice%20(optional)%3A%0A" title="Open an email draft with your game feedback" aria-label="Email feedback about Speedline Defense: Overdrive" style="position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top,0px) + 64px);right:10px;max-width:calc(100vw - 20px);font:700 12px/1.25 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;color:#fff;background:rgba(16,28,39,.94);border:1px solid #81e9d2;border-radius:999px;padding:9px 12px;box-shadow:0 3px 12px #0009;touch-action:manipulation;pointer-events:auto">💌 SEND FEEDBACK</a>
 <div id="viewport"><div id="roamTools" hidden><button id="nextWorld">🌎 NEXT WORLD</button><button id="reactorVisit">◈ REACTOR</button><button id="endRoam">⌂ MENU</button></div><canvas id="app" aria-label="Real modeled 3D immersive tower defense battlefield with mobile touch controls"></canvas>
@@ -158,4 +163,8 @@ h1 em{font-style:normal;color:#ffbf5c}
 <button id="assault">⚔ ENDLESS ASSAULT<small>Fight increasingly fast waves, keep your turrets active, and survive for as long as you can.</small></button></div></div></div>
 <div id="error"><div><h2>3D runtime failed</h2><p id="errorText"></p><p>The previous V3 build remains preserved.</p></div></div>
 <script type="module" src="./game.js?v=55-free-roam-two-modes"></script>
+<script>
+/* Native long-press menu must not steal the game's pointer hold/release. */
+document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#app,#combat button,#joybase,#powers button,#build button,#viewtools button'))event.preventDefault();},{capture:true});
+</script>
 </body></html>

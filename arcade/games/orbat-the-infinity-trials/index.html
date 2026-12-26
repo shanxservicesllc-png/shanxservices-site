@@ -10,6 +10,11 @@
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.min.js" } }
   </script>
+<style id="sxs-arcade-portrait-input">
+/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
+#gl,#pauseBtn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+</style>
 </head>
 <body>
   <div id="frame">
@@ -99,5 +104,9 @@
     </div>
   </div>
   <script type="module" src="./src/main.js"></script>
+<script>
+/* Native long-press menu must not steal the game's pointer hold/release. */
+document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#gl,#pauseBtn'))event.preventDefault();},{capture:true});
+</script>
 </body>
 </html>

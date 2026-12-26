@@ -61,7 +61,12 @@ h1{font-size:clamp(35px,11vw,58px);line-height:.96;margin:14px 0;font-weight:100
 #transition{position:fixed;inset:0;z-index:16;pointer-events:none;opacity:0;background:radial-gradient(ellipse,#ebfcff,#36c3fd 38%,#832abb 72%,#020114);transition:opacity .35s}
 #transition.flash{opacity:1}
 @media(max-height:660px){#energyHud{top:149px}#pause{top:151px}.circle{min-width:64px;width:66px}#joy{width:110px;height:110px}#arenaButtons{gap:5px}.action{height:53px}}
-</style></head><body>
+</style><style id="sxs-arcade-portrait-input">
+/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
+#game,#runActions button,#joy,#arenaButtons button,#interact{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+</style>
+</head><body>
 <a id="sxs-game-feedback-email" href="mailto:shanx@shanxservices.com?subject=Timebreaker%3A%20Redline%20Game%20Feedback&amp;body=Game%3A%20Timebreaker%3A%20Redline%0A%0AWhat%20was%20fun%3A%0A%0AWhat%20should%20improve%3A%0A%0ADevice%20(optional)%3A%0A" title="Open an email draft with your game feedback" aria-label="Email feedback about Timebreaker: Redline" style="position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top,0px) + 64px);right:10px;max-width:calc(100vw - 20px);font:700 12px/1.25 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;color:#fff;background:rgba(16,28,39,.94);border:1px solid #81e9d2;border-radius:999px;padding:9px 12px;box-shadow:0 3px 12px #0009;touch-action:manipulation;pointer-events:auto">💌 SEND FEEDBACK</a>
 <canvas id="game" aria-label="3D speed action adventure"></canvas>
 <div id="vignette"></div><div id="riftWash"></div><div id="transition"></div>
@@ -77,4 +82,8 @@ h1{font-size:clamp(35px,11vw,58px);line-height:.96;margin:14px 0;font-weight:100
 <div id="toast"></div>
 <div id="overlay"><div id="panel"><div id="eyebrow">RUN THROUGH TIME · SLASH THROUGH REALITY</div><h1 id="title">TIME<br>BREAKER</h1><p id="description">The corridor is only the beginning.<br>Build speed, cut open a time rift, enter a shattered city, defeat temporal marauders, and slash through another gate.<br><b>Original 3D Redline adventure · First connected playable slice.</b></p><button id="play" disabled>BUILDING THE WORLDS…</button></div></div>
 <script type="module" src="./adventure.js?v=10-chronicle1"></script>
+<script>
+/* Native long-press menu must not steal the game's pointer hold/release. */
+document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#game,#runActions button,#joy,#arenaButtons button,#interact'))event.preventDefault();},{capture:true});
+</script>
 </body></html>

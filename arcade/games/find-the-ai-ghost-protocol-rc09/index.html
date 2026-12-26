@@ -200,7 +200,12 @@ body[data-device-mode="computer"] #mobilityDeck,body[data-device-mode="controlle
 .legendGold{color:#ffd57d}.legendGreen{color:#74f8a6}.legendPink{color:#ff92df}
 
 #missionSetup.locked,#levelGateForm.closed{display:none!important}
-</style></head><body>
+</style><style id="sxs-arcade-portrait-input">
+/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
+#game,#joystick,#actions button,#mobilityDeck button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+</style>
+</head><body>
 <canvas id="game" aria-label="Ghost Protocol robot first person game world"></canvas><div id="fpsReticle" aria-hidden="true">⊕</div><div id="fpsHint" aria-hidden="true">HOLD LASER WHILE MOVING • COLLECT SHIFT CHIPS • CHARGE PIERCE/NOVA</div><div id="vignette"></div><div id="controllerInfoBadge">L3 SPRINT · D-PAD CAMERA · Y BUTTON MAP</div><div id="scanFx"></div>
 <div id="hud">
 <div id="top"><div class="chip"><div class="tag">GHOST PROTOCOL · THREE WORLDS</div><div class="title" id="sector">01 · THE SIGNAL</div><div class="sub" id="score">SCORE 000000</div></div><div class="chip" id="healthBlock"><div class="tag">INTEGRITY</div><div class="title"><span id="hp">100</span>%</div><div id="health"><div id="healthFill"></div></div></div></div>
@@ -265,4 +270,8 @@ body[data-device-mode="computer"] #mobilityDeck,body[data-device-mode="controlle
  <div id="mapFoot">Tap the map or CLOSE to return to play.</div></div>
 </div>
 <div id="load">INITIALIZING X13 3D ENGINE...</div>
-<script type="module" src="./game.js?v=ghost-protocol-rc11-mission-menu-20261117"></script></body></html>
+<script type="module" src="./game.js?v=ghost-protocol-rc11-mission-menu-20261117"></script><script>
+/* Native long-press menu must not steal the game's pointer hold/release. */
+document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#game,#joystick,#actions button,#mobilityDeck button'))event.preventDefault();},{capture:true});
+</script>
+</body></html>

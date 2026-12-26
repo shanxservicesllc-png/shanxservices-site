@@ -56,7 +56,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #sxsFeedbackStatus{min-height:15px;color:#ffe89c!important;font-size:12px!important}
 @media(max-width:470px){.sxsFeedbackGrid{grid-template-columns:1fr}#sxsFeedbackOpen{bottom:max(145px,calc(env(safe-area-inset-bottom) + 142px));padding:8px 13px;font-size:11px}}
 @media(max-height:460px){#sxsFeedbackOpen{bottom:10px}#sxsFeedbackPanel{max-height:95dvh}}
-</style></head><body>
+</style><style id="sxs-arcade-portrait-input">
+/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
+#world,#joystick,#buttons button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+</style>
+</head><body>
 <div id="sky"></div><canvas id="world" aria-label="Three dimensional ShanX Speed and Swing city game"></canvas><div id="vignette"></div>
 <div id="top"><div id="brand"><strong>SHAN<em>X</em></strong><small>SPEED + SWING</small></div><div id="score">✦ <b id="gemCount">0</b> / 28</div><button id="cameraReset" type="button" aria-label="Recenter camera behind the hero" title="Recenter camera (R)">↻</button><button id="pause" aria-label="Pause game">Ⅱ</button></div>
 <div id="mission">✦ COLLECT LIGHTS · ACTIVATE FOUR SKY GATES</div><div id="gates" role="status" aria-live="polite">SKY GATES <b id="gateCount">0/4</b></div><div id="rightHud"><b id="heroLabel">⚡ VOLT</b><span id="heroSub">SPEED RUNNER</span></div>
@@ -500,5 +505,9 @@ function update(){send.href='mailto:shanx@shanxservices.com?subject='+encodeURIC
 send.addEventListener('click',ev=>{if(!box.value.trim()){ev.preventDefault();status.textContent='Write a comment first.';box.focus();return}update();status.textContent='Your email draft should open. Press Send in your email app to deliver.'});
 update();
 })();
+</script>
+<script>
+/* Native long-press menu must not steal the game's pointer hold/release. */
+document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#world,#joystick,#buttons button'))event.preventDefault();},{capture:true});
 </script>
 </body></html>

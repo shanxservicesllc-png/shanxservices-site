@@ -76,6 +76,11 @@
 #overlay .card{max-height:none;margin:auto}
 @media(max-width:430px){#overlay{padding:8px 3px}#overlay .card{padding:16px 13px 18px;border-radius:16px;width:96%}#overlay h1{font-size:40px}#overlay .sub{font-size:12px;margin-bottom:8px}#overlay .arcade-details{margin-bottom:7px}.sprint-settings{margin:8px 0 12px;padding:9px;gap:7px}.sprint-settings select{font-size:13px;padding:9px}.sprint-feedback{margin-top:10px}#overlay .hint{margin-top:9px}}
 </style>
+<style id="sxs-arcade-portrait-input">
+/* Preserve normal page scrolling, forms and link navigation; only interactive game targets own touch gestures. */
+#game,#controls button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -296,6 +301,10 @@ ctx.fillStyle='#12161d';ctx.fillRect(road.left,0,road.width,H);
   if(new URLSearchParams(location.search).has("arcadeQA"))window.__arcadeQA=()=>({running,x:player.x,y:player.y,center:player.x+player.w/2,centerY:player.y+player.h/2,vx:player.vx,vy:player.vy,pointer:input.pointer,targetX:input.targetX,targetY:input.targetY,downX:input.downX,downY:input.downY,roadLeft:road.left,roadRight:road.right,score,boltCount:bolts.length,trafficCount:traffic.length,obstacleCount:obstacles.length,settings:appliedRaceSettings,editableSettings:raceSettings(),feedbackUrl:feedbackUrl()});
   draw();
 })();
+</script>
+<script>
+/* Native long-press menu must not steal the game's pointer hold/release. */
+document.addEventListener('contextmenu',function(event){if(event.target instanceof Element&&event.target.closest('#game,#controls button'))event.preventDefault();},{capture:true});
 </script>
 </body>
 </html>
