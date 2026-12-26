@@ -385,7 +385,7 @@ function openFeedback(){ $('dim').hidden=false;$('feedback').hidden=false;$('mes
 function shutFeedback(){ $('dim').hidden=true;$('feedback').hidden=true;}
 $('commentOpen').onclick=openFeedback;$('close').onclick=shutFeedback;$('dim').onclick=shutFeedback;
 $('feedback').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')shutFeedback();});
-function mail(){ $('send').href='mailto:henry.shannon@shanxservices.com?subject='+encodeURIComponent('ShanX Streets new game feedback')+'&body='+encodeURIComponent('Game: ShanX Streets Homewood Rebuild 2026-10-28\nTester: '+($('person').value.trim()||'Not provided')+'\nCategory: '+$('subject').value+'\n\nFeedback:\n'+$('message').value.trim());}
+function mail(){ $('send').href='mailto:shanx@shanxservices.com?subject='+encodeURIComponent('ShanX Streets new game feedback')+'&body='+encodeURIComponent('Game: ShanX Streets Homewood Rebuild 2026-10-28\nTester: '+($('person').value.trim()||'Not provided')+'\nCategory: '+$('subject').value+'\n\nFeedback:\n'+$('message').value.trim());}
 for(const id of ['person','subject','message'])for(const event of ['input','change'])$(id).addEventListener(event,mail);
 $('send').onclick=e=>{if(!$('message').value.trim()){e.preventDefault();$('formStatus').textContent='Write a comment before opening your email.';return;}mail();$('formStatus').textContent='Your email draft should open; press Send in your email app to deliver.';};mail();
 button.onclick=()=>{if(!ready)return;playing=true;$('overlay').hidden=true;mark('WELCOME TO THE BLOCK · WALK OR DRIVE');};
